@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fibonacci y Numeros Primos</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- header -->
+  <header>
+    <div class="tag-pill" style="display:inline-block; background:#16213e; border:1px solid #f0c040; color:#f0c040; font-size:0.7rem; padding:5px 14px; border-radius:20px; margin-bottom:18px; letter-spacing:0.1em;">
+      Desafío Web · Programación Web I
+    </div>
+
+    <h1>
+      <span class="gold">Fibonacci</span> &amp;
+      <span class="teal">Números Primos</span>
+    </h1>
+
+    <p>Matemáticas aplicadas a problemas del mundo real</p>
+
+    <div class="formulas">
+      <span>F(n) = F(n-1) + F(n-2)</span>
+      <span>Primo: divisores = {1, n}</span>
+      <span>0, 1, 1, 2, 3, 5, 8, 13 ...</span>
+    </div>
+  </header>
+
+  <!-- contexto -->
+  <section id="contexto">
+    <h2>¿Qué problema resuelve esta página?</h2>
+
+    <p>
+      En la naturaleza, las finanzas y la informática aparecen dos patrones matemáticos
+      muy importantes: la <strong style="color:#f0c040">serie de Fibonacci</strong> y los
+      <strong style="color:#f87171">números primos</strong>.
+    </p>
+
+    <p>Esta página tiene tres modos interactivos:</p>
+
+    <ul>
+      <li>🔢 <strong>Fibonacci + Primos</strong> — detecta cuáles términos de Fibonacci también son primos</li>
+      <li>🔐 <strong>Verificar primo</strong> — dice si un número puede usarse como clave de seguridad</li>
+      <li>💰 <strong>Plan de ahorro</strong> — simula un ahorro mensual siguiendo la serie Fibonacci</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <!-- algoritmos -->
+  <section id="algoritmo">
+    <h2>¿Cómo funcionan los algoritmos?</h2>
+
+    <p>
+      Todo está escrito en JavaScript puro con variables simples y ciclos <code style="color:#2dd4bf">for</code>,
+      sin librerías externas.
+    </p>
+
+    <div class="algo-grid">
+
+      <div class="algo-card">
+        <h3>Serie de Fibonacci</h3>
+        <p>Cada número es la suma de los dos anteriores. Se usan tres variables (a, b, c).</p>
+        <pre>let a = 0, b = 1, c;
+// cada iteracion:
+c = a + b;
+a = b;
+b = c;</pre>
+      </div>
+
+      <div class="algo-card">
+        <h3 style="color:#f87171">Números Primos</h3>
+        <p>Se cuentan los divisores. Si solo tiene 2 (el 1 y él mismo) entonces es primo.</p>
+        <pre>let contador = 0;
+for (i = 1; i <= n; i++) {
+  if (n % i == 0) contador++;
+}
+// primo si contador == 2</pre>
+      </div>
+
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- calculadora -->
+  <section id="calculadora">
+    <h2>Prueba los algoritmos</h2>
+    <p>Elige un modo, ingresa un número y presiona Calcular.</p>
+
+    <div class="calculadora-box">
+
+      <!-- botones de modo -->
+      <div class="modos">
+        <button id="btn-combinado" class="active" onclick="seleccionarModo('combinado')">
+          🔢 Fibonacci + Primos
+        </button>
+        <button id="btn-primo" onclick="seleccionarModo('primo')">
+          🔐 Verificar Primo
+        </button>
+        <button id="btn-ahorro" onclick="seleccionarModo('ahorro')">
+          💰 Plan de Ahorro
+        </button>
+      </div>
+
+      <!-- campos -->
+      <div class="campo" id="grupo-terminos" style="display:block;">
+        <label for="terminos">Cantidad de términos Fibonacci:</label>
+        <input type="number" id="terminos" placeholder="Ej: 15" min="2" max="50" value="15" />
+      </div>
+
+      <div class="campo" id="grupo-numero" style="display:none;">
+        <label for="numero">Número a verificar:</label>
+        <input type="number" id="numero" placeholder="Ej: 97" min="1" />
+      </div>
+
+      <div class="campo" id="grupo-meses" style="display:none;">
+        <label for="meses">Cantidad de meses de ahorro:</label>
+        <input type="number" id="meses" placeholder="Ej: 12" min="1" max="30" value="12" />
+      </div>
+
+      <button id="btn-calcular" onclick="calcular()">Calcular</button>
+
+      <!-- resultado -->
+      <div id="resultado"></div>
+
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- conclusion -->
+  <section id="conclusion">
+    <h2>¿Cómo ayuda la matemática?</h2>
+
+    <p>
+      Estos dos algoritmos muestran que las matemáticas que vemos en clase tienen
+      aplicaciones reales en tecnología, finanzas y seguridad.
+    </p>
+
+    <div class="concl-grid">
+      <div class="concl-item">
+        <span class="emoji">🌿</span>
+        <h4>Naturaleza</h4>
+        <p>Fibonacci aparece en el crecimiento de plantas, espirales de caracoles y distribución de semillas.</p>
+      </div>
+      <div class="concl-item">
+        <span class="emoji">🔐</span>
+        <h4>Seguridad</h4>
+        <p>Los primos son la base de la criptografía RSA que protege transacciones en internet.</p>
+      </div>
+      <div class="concl-item">
+        <span class="emoji">💰</span>
+        <h4>Finanzas</h4>
+        <p>Ahorrar con Fibonacci genera incrementos naturales y sostenibles mes a mes.</p>
+      </div>
+      <div class="concl-item">
+        <span class="emoji">🔢</span>
+        <h4>Teoría de números</h4>
+        <p>Muy pocos números son Fibonacci y primos a la vez: 2, 3, 5, 13, 89...</p>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- enlaces -->
+  <section id="enlaces">
+    <h2>Repositorio y publicación</h2>
+    <p>Links del proyecto entregado:</p>
+
+    <div class="enlaces">
+      <a href="https://github.com/JohnProgramador67/Desafio" target="_blank" class="btn-link">
+        GitHub — Repositorio
+      </a>
+      <a href="https://johnprogramador67.github.io/Desafio" target="_blank" class="btn-link">
+        Ver página publicada
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Programación Web I · UMSA · <span>Desafío Fibonacci &amp; Números Primos</span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
